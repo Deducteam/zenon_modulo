@@ -19,3 +19,9 @@
   (with-stdout-to checksum.ml
     (run echo "let v = \"\"")))
  (mode fallback))
+
+(rule
+ (targets config.ml)
+ (deps (:src configure Makefile (glob_files [!c]*.ml) (glob_files coq*.ml)))
+ (action  (bash "./configure"))
+)
