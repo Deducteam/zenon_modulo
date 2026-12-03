@@ -941,7 +941,7 @@ let add_formula e = match e with
 
 let remove_formula e = remove_expr e
 
-let rec iter_open p =
+let iter_open p =
     match ct_from_ml p with
     | None ->
             Log.debug 5 "arith -- empty tree received";
